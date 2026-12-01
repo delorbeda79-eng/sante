@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santementale</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #edf5ef;
+      --muted: #b6c7bb;
+      --green: #47a873;
+      --green-dark: #a5d8b7;
+      --mint: #183626;
+      --cream: #0c120e;
+      --line: #294335;
+      --white: #142019;
+      --terracotta: #a94f3e;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--green-dark);
+      text-underline-offset: .22em;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #c78355;
+      outline-offset: 4px;
+      border-radius: 5px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -5rem;
+      left: 1rem;
+      z-index: 10;
+      padding: .7rem 1rem;
+      background: var(--white);
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 2;
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: .8rem max(5vw, 1.25rem);
+      background: rgba(12, 18, 14, .96);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      color: var(--ink);
+      font-weight: 750;
+      letter-spacing: -.02em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 2.55rem;
+      height: 2.55rem;
+      border-radius: 50%;
+      color: var(--green);
+      background: var(--mint);
+      font-size: 1.45rem;
+    }
+
+    .site-header nav {
+      display: flex;
+      gap: 1.8rem;
+    }
+
+    .site-header nav a {
+      color: var(--ink);
+      font-size: .94rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .site-header nav a:hover {
+      color: var(--green);
+    }
+
+    .urgent-link {
+      color: #fff;
+      background: var(--terracotta);
+      padding: .68rem 1.05rem;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .urgent-link:hover {
+      background: #853d31;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+      max-width: 1240px;
+      min-height: 510px;
+      margin: auto;
+      padding: 4.5rem 2.2rem;
+      background: linear-gradient(115deg, #111d15 0%, #173a27 100%);
+      border-radius: 0 0 26px 26px;
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      width: 410px;
+      height: 410px;
+      left: -220px;
+      top: 15px;
+      border-radius: 50%;
+      background: #244b34;
+      opacity: .38;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      margin: 0 0 .7rem;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 610px;
+      margin-bottom: 1rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 6.5vw, 5.1rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -.045em;
+    }
+
+    .lead {
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 1.12rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      margin-top: 1.6rem;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 49px;
+      padding: .72rem 1.2rem;
+      border: 1px solid var(--green);
+      border-radius: 7px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color .15s ease, transform .15s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button-primary {
+      color: var(--white);
+      background: var(--green);
+    }
+
+    .button-primary:hover {
+      background: #35885c;
+    }
+
+    .button-secondary {
+      color: var(--green-dark);
+      background: rgba(20, 32, 25, .85);
+    }
+
+    .button-secondary:hover {
+      background: var(--mint);
+    }
+
+    .small-note {
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 340px;
+      overflow: hidden;
+      border-radius: 48% 48% 18px 18px;
+      background: linear-gradient(150deg, #183626 0%, #244b34 100%);
+      box-shadow: 0 18px 50px rgba(51, 83, 67, .1);
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+
+    .hero-art::after {
+      position: absolute;
+      inset: 45% 0 0;
+      content: "";
+      background: linear-gradient(transparent, rgba(23, 44, 34, .28));
+    }
+
+    .sun,
+    .hill {
+      display: none;
+    }
+
+    .art-caption {
+      z-index: 1;
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      padding: .45rem .8rem;
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: 999px;
+      background: rgba(12, 18, 14, .88);
+      color: #edf5ef;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .safety-callout {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1rem;
+      max-width: 1100px;
+      margin: 0 auto 4.5rem;
+      padding: 1.35rem 1.5rem;
+      border: 1px solid #34503a;
+      border-left: 5px solid #70bd86;
+      border-radius: 10px;
+      background: #16241a;
+    }
+
+    .callout-icon {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--terracotta);
+      font-weight: 800;
+    }
+
+    .safety-callout h2 {
+      margin: 0 0 .25rem;
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+    }
+
+    .safety-callout p {
+      margin: 0;
+      color: #c1d0c5;
+      font-size: .95rem;
+    }
+
+    .safety-callout > a {
+      font-size: .92rem;
+      font-weight: 750;
+    }
+
+    .personal-contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto 4.5rem;
+      padding: 1.5rem 1.7rem;
+      border: 1px solid #315d40;
+      border-radius: 12px;
+      background: linear-gradient(120deg, #14251a, #1b3825);
+    }
+
+    .personal-contact .eyebrow {
+      margin-bottom: .3rem;
+      color: #80c995;
+    }
+
+    .personal-contact h2 {
+      margin: 0 0 .35rem;
+      color: var(--ink);
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+    }
+
+    .personal-contact p:not(.eyebrow) {
+      max-width: 650px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .phone-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .15rem;
+      flex-shrink: 0;
+      padding: .8rem 1.1rem;
+      border-radius: 8px;
+      background: #47a873;
+      color: #07130b;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .phone-link strong {
+      font-size: 1.08rem;
+    }
+
+    .phone-link:hover {
+      background: #66c28a;
+    }
+
+    .support-section {
+      max-width: 1240px;
+      margin: auto;
+      padding: 1rem 2.2rem 5.5rem;
+    }
+
+    .support-section h2 {
+      margin-bottom: .4rem;
+      font-family: Georgia, serif;
+      font-size: clamp(2.1rem, 4vw, 2.85rem);
+      font-weight: 500;
+    }
+
+    .section-intro {
+      max-width: 640px;
+      margin-bottom: 2rem;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 285px;
+      padding: 1.55rem;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--white);
+    }
+
+    .card-image {
+      display: block;
+      width: calc(100% + 3.1rem);
+      height: 145px;
+      margin: -1.55rem -1.55rem 1.2rem;
+      object-fit: cover;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .card-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 2.65rem;
+      height: 2.65rem;
+      margin-bottom: 1rem;
+      border-radius: 50%;
+      color: var(--green);
+      background: var(--mint);
+      font-size: 1.35rem;
+    }
+
+    .card h3 {
+      margin-bottom: .5rem;
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      flex: 1;
+      margin-bottom: 1.2rem;
+      color: var(--muted);
+      font-size: .96rem;
+    }
+
+    .card a {
+      font-size: .94rem;
+      font-weight: 750;
+    }
+
+    .quote-band {
+      padding: 3.2rem 1.5rem;
+      background: #1d5738;
+      text-align: center;
+    }
+
+    .quote-band p {
+      margin-bottom: .35rem;
+      color: #fffdf7;
+      font-family: Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 600;
+    }
+
+    .quote-band span {
+      color: #e3eee6;
+    }
+
+    .disclaimer {
+      max-width: 850px;
+      margin: 4rem auto;
+      padding: 1.7rem 1.8rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #121d16;
+    }
+
+    .disclaimer h2 {
+      font-family: Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 500;
+    }
+
+    .disclaimer p {
+      color: var(--muted);
+    }
+
+    .photo-credit {
+      flex-basis: 100%;
+      color: #a9b8ad;
+      font-size: .78rem;
+    }
+
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.5rem max(5vw, 1.25rem);
+      border-top: 1px solid var(--line);
+      background: var(--white);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 760px) {
+      .site-header {
+        flex-wrap: wrap;
+        padding: .75rem 1rem;
+      }
+
+      .site-header nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 1.2rem;
+        padding-top: .35rem;
+      }
+
+      .urgent-link {
+        max-width: 185px;
+        padding: .55rem .8rem;
+        font-size: .8rem;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+        min-height: auto;
+        padding: 3rem 1.25rem;
+      }
+
+      .hero::before {
+        display: none;
+      }
+
+      .hero-art,
+      .hero-photo {
+        min-height: 245px;
+      }
+
+      .safety-callout {
+        grid-template-columns: auto 1fr;
+        margin: 0 1rem 3.5rem;
+        padding: 1.1rem;
+      }
+
+      .safety-callout > a {
+        grid-column: 2;
+        white-space: normal;
+      }
+
+      .personal-contact {
+        align-items: stretch;
+        flex-direction: column;
+        margin: 0 1rem 3.5rem;
+        padding: 1.25rem;
+      }
+
+      .phone-link {
+        align-items: flex-start;
+      }
+
+      .support-section {
+        padding: 0 1.25rem 4rem;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+        gap: .85rem;
+      }
+
+      .card {
+        min-height: auto;
+        padding: 1.35rem;
+      }
+
+      .card-image {
+        width: calc(100% + 2.7rem);
+        height: 165px;
+        margin: -1.35rem -1.35rem 1rem;
+      }
+
+      .card p {
+        flex: initial;
+      }
+
+      .site-footer {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .brand {
+        font-size: .94rem;
+      }
+
+      .urgent-link {
+        max-width: 155px;
+        font-size: .74rem;
+      }
+
+      .site-header nav {
+        font-size: .88rem;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+      <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Accueil — Un pas à la fois">
+      <span class="brand-mark" aria-hidden="true">♡</span>
+      <span>Un vie à la fois</span>
+    </a>
+
+    <nav aria-label="Navigation principale">
+      <a href="#soutien">Trouver du Refuge</a>
+      <a href="#apropos">À propos</a>
+    </nav>
+
+    <a class="urgent-link" href="aide-maintenant.html">
+      J’ai besoin d’aide maintenant
+    </a>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" aria-labelledby="titre-principal">
+      <div class="hero-copy">
+        <p class="eyebrow">Un espace d’écoute et d’orientation et de suivie</p>
+        <h1 id="titre-principal">Vous n’êtes pas seul(e).</h1>
+
+        <p class="lead">
+          Quand tout devient lourd, vous pouvez avancer à votre rythme.
+          Ici, vous trouverez des informations simples, des pistes pour
+          prendre soin de vous et des contacts pour demander de l’aide.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="aide-maintenant.html">
+            Trouver de l’aide maintenant
+          </a>
+          <a class="button button-secondary" href="#soutien">
+            Découvrir les ressources
+          </a>
+        </div>
+
+        <p class="small-note">
+          Vous n’avez pas besoin de tout expliquer pour faire un premier pas.
+        </p>
+      </div>
+
+      <div class="hero-art">
+        <img
+          class="hero-photo"
+          src="https://images.unsplash.com/photo-1750225039735-e92b13bf6bb7?auto=format&amp;fit=crop&amp;w=1100&amp;q=82"
+          alt="Une jeune femme assise dans un jardin, prenant un moment pour elle"
+          fetchpriority="high"
+        >
+        <div class="art-caption">Un pas après l’autre</div>
+      </div>
+    </section>
+
+    <section class="safety-callout" aria-labelledby="urgence-titre">
+      <div class="callout-icon" aria-hidden="true">!</div>
+
+      <div>
+        <h2 id="urgence-titre">En danger immédiat ?</h2>
+        <p>
+          Ne restez pas seul(e). Prévenez tout de suite une personne de confiance
+          et rendez-vous aux urgences ou contactez les secours. La page d’aide
+          rassemble les informations à vérifier.
+        </p>
+      </div>
+
+      <a href="aide-maintenant.html">
+        Voir les options d’aide <span aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <section class="personal-contact" aria-labelledby="contact-personnel-titre">
+      <div>
+        <p class="eyebrow">Besoin de parler à quelqu’un ?</p>
+        <h2 id="contact-personnel-titre">Assistance personnelle</h2>
+        <p>
+          GILLES FRANCKLIN peut être contacté pour une demande d’écoute ou
+          d’orientation. Ce contact ne remplace pas un professionnel de santé.
+        </p>
+      </div>
+
+      <a
+        class="phone-link"
+        href="tel:0160573273"
+        aria-label="Appeler GILLES FRANCKLIN au 01 60 57 32 73"
+      >
+        Appeler GILLES FRANCKLIN
+        <strong>01 60 57 32 73</strong>
+      </a>
+    </section>
+
+    <section class="support-section" id="soutien" aria-labelledby="soutien-titre">
+      <p class="eyebrow">À votre rythme</p>
+      <h2 id="soutien-titre">Par où commencer ?</h2>
+      <p class="section-intro">
+        Choisissez ce qui vous semble possible aujourd’hui. Vous pouvez aussi
+        simplement lire et revenir plus tard.
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <img
+            class="card-image"
+            src="https://images.unsplash.com/photo-1623139125319-6fc6c4356ca0?auto=format&amp;fit=crop&amp;w=700&amp;q=78"
+            alt="Rayons de soleil à travers des feuilles vertes"
+            loading="lazy"
+          >
+          <span class="card-icon" aria-hidden="true">◌</span>
+          <h3>Comprendre ce que je traverse</h3>
+          <p>
+            Des repères simples sur la dépression, le stress, le deuil et le
+            moment où l’on peut demander un accompagnement professionnel.
+          </p>
+          <a href="conseils.html">Lire les conseils <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card-image"
+            src="https://images.unsplash.com/photo-1643148636637-58b3eb95cdad?auto=format&amp;fit=crop&amp;w=700&amp;q=78"
+            alt="Carnet ouvert et tasse posés sur une table"
+            loading="lazy"
+          >
+          <span class="card-icon" aria-hidden="true">✳</span>
+          <h3>Essayer un petit exercice</h3>
+          <p>
+            Des exercices courts de respiration, d’écriture ou de petits
+            objectifs, à essayer seulement si cela vous convient.
+          </p>
+          <a href="exercices.html">Voir les exercices <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <img
+            class="card-image"
+            src="https://images.unsplash.com/photo-1750225039735-e92b13bf6bb7?auto=format&amp;fit=crop&amp;w=700&amp;q=78"
+            alt="Personne assise dans un espace vert paisible"
+            loading="lazy"
+          >
+          <span class="card-icon" aria-hidden="true">♡</span>
+          <h3>Parler à quelqu’un</h3>
+          <p>
+            Demander une écoute ou une orientation peut être une première étape.
+            Vous pouvez aussi consulter l’annuaire à compléter.
+          </p>
+          <a href="contact.html">Découvrir les options <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote-band" aria-label="Message de soutien">
+      <p>« Ce que vous ressentez mérite d’être entendu. »</p>
+      <span>
+        Vous pouvez demander de l’aide, même si vous ne savez pas encore quoi dire.
+      </span>
+    </section>
+
+    <section class="disclaimer" id="apropos" aria-labelledby="limites-titre">
+      <h2 id="limites-titre">Un soutien, pas un soin médical</h2>
+      <p>
+        Ce site propose de l’information, de l’écoute et une orientation. Il ne
+        remplace pas l’avis d’un médecin, d’un psychologue ou d’un psychiatre et
+        ne pose aucun diagnostic. Les contenus doivent être relus par un
+        professionnel de santé mentale avant leur publication.
+      </p>
+      <a href="a-propos.html">
+        En savoir plus sur la mission et la confidentialité
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Un pas à la fois</span>
+    <a href="aide-maintenant.html">Aide immédiate</a>
+    <a href="confidentialite.html">Confidentialité</a>
+    <span class="photo-credit">
+      Visuels :
+      <a href="https://unsplash.com/photos/mulher-sentada-ao-ar-livre-olhando-para-longe-vVNhtpzkHFw" target="_blank" rel="noopener">portrait</a>,
+      <a href="https://unsplash.com/photos/sun-rays-coming-through-green-leaves-Zy01cmNYxAU" target="_blank" rel="noopener">feuillage</a>
+      et
+      <a href="https://unsplash.com/de/fotos/eine-tasse-kaffee-und-ein-notizbuch-auf-einem-tisch-CeW--PHwpGc" target="_blank" rel="noopener">carnet</a>
+      — Unsplash
+    </span>
+  </footer>
+</body>
+</html>
